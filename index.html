@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft 1.21 Mod Maker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Minecraft 1.21 Mod Maker</h1>
+            <p>Create custom Fabric mods for Minecraft 1.21 with ease!</p>
+        </header>
+
+        <form id="modForm">
+            <section class="form-section">
+                <h2>Basic Mod Information</h2>
+                <div class="form-group">
+                    <label for="modId">Mod ID (lowercase, no spaces):</label>
+                    <input type="text" id="modId" name="modId" required 
+                           pattern="[a-z0-9_]+" placeholder="myawesomemod">
+                    <small>Used for internal identification (e.g., myawesomemod)</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="modName">Mod Name:</label>
+                    <input type="text" id="modName" name="modName" required 
+                           placeholder="My Awesome Mod">
+                </div>
+                
+                <div class="form-group">
+                    <label for="modVersion">Mod Version:</label>
+                    <input type="text" id="modVersion" name="modVersion" value="1.0.0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="author">Author:</label>
+                    <input type="text" id="author" name="author" required placeholder="Your Name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea id="description" name="description" rows="3" 
+                              placeholder="A description of your mod"></textarea>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Items</h2>
+                <div id="itemsContainer">
+                    <!-- Items will be added here -->
+                </div>
+                <button type="button" class="btn-secondary" onclick="addItem()">+ Add Item</button>
+            </section>
+
+            <section class="form-section">
+                <h2>Blocks</h2>
+                <div id="blocksContainer">
+                    <!-- Blocks will be added here -->
+                </div>
+                <button type="button" class="btn-secondary" onclick="addBlock()">+ Add Block</button>
+            </section>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" id="generateBtn">
+                    🚀 Generate Mod
+                </button>
+            </div>
+        </form>
+
+        <div id="status" class="status hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
